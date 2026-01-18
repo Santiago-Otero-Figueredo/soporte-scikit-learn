@@ -1,0 +1,12 @@
+*.pyc
+__pycache__
+.git
+.env
+.env.example
+ambiente/
+*.xlsx
+*.zip
+README.md
+BUILD.md
+docker-compose.yml
+.dockerignore

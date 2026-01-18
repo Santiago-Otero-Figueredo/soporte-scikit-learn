@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  # ============================================================================
+  # Servicio: Clasificador de Tickets (AWS Lambda Compatible)
+  # ============================================================================
+  ticket-classifier:
+    # Nombre del contenedor
+    container_name: ticket-classifier-lambda
+
+    # Construir desde el Dockerfile local
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    # Nombre de la imagen
+    image: ticket-classifier-lambda:latest
+
+    # Puerto para testing local del emulador Lambda
+    ports:
+      - "9000:8080"
+
+    # Variables de entorno desde archivo .env
+    env_file:
+      - .env
+
+    # Variables de entorno adicionales
+    environment:
+      - JOBLIB_TEMP_FOLDER=/tmp
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - AWS_REGION=${AWS_REGION:-us-west-2}
+
+    # Volúmenes (opcional - útil para desarrollo)
+    # Descomenta si quieres que el modelo se actualice sin reconstruir
+    # volumes:
+    #   - ./modelo_clasico.joblib:/var/task/modelo_clasico.joblib:ro
+    #   - ./lambda_function.py:/var/task/lambda_function.py:ro
+
+    # Recursos (límites de memoria y CPU)
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 1024M
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+    # Configuración de salud (health check)
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/2015-03-31/functions/function/invocations || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+    # Red
+    networks:
+      - lambda-network
+
+    # Política de reinicio
+    restart: unless-stopped
+
+# ============================================================================
+# Redes
+# ============================================================================
+networks:
+  lambda-network:
+    driver: bridge
+    name: ticket-classifier-network
+
+# ============================================================================
+# Volúmenes (opcional - para persistencia)
+# ============================================================================
+# volumes:
+#   model-data:
+#     driver: local
