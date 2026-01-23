@@ -38,6 +38,7 @@ RAW_DATA_PATH = get_absolute_path('1_data_collection', 'data', 'raw')
 PROCESSED_DATA_PATH = get_absolute_path('1_data_collection', 'data', 'processed')
 CONTACTS_PATH = get_absolute_path('1_data_collection', 'data', 'contacts', 'contactos.csv')
 TICKETS_CLEAN_PATH = get_absolute_path('1_data_collection', 'data', 'processed', 'tickets_limpios.xlsx')
+TICKETS_INFO_COMPLETA_PATH = get_absolute_path('1_data_collection', 'data', 'raw', 'tickets_info_completa.xlsx')
 INPUT_TICKETS_PATH = get_absolute_path('1_data_collection', 'data', 'raw', 'tickets_freshdesk.xlsx')
 
 # ===============================================
